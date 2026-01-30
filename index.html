@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expenso | SK Expense Tracker</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Render Container -->
+    </div>
+
+    <!-- Templates -->
+
+    <!-- LOGIN VIEW -->
+    <template id="login-template">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-wallet"></i> Expenso
+                </div>
+                <h2>Welcome Back</h2>
+                <p class="subtitle">Manage your finances with precision</p>
+                <form id="login-form">
+                    <div class="input-group">
+                        <i class="fa-regular fa-envelope"></i>
+                        <input type="email" placeholder="Email Address" required value="user@expenso.com">
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" placeholder="Password" required value="password">
+                    </div>
+                    <button type="submit" class="btn-primary">Sign In <i class="fa-solid fa-arrow-right"></i></button>
+                </form>
+            </div>
+        </div>
+    </template>
+
+    <!-- DASHBOARD VIEW -->
+    <template id="dashboard-template">
+        <div class="dashboard-layout">
+            <aside class="sidebar">
+                <div class="brand">
+                    <i class="fa-solid fa-wallet"></i> Expenso
+                </div>
+                <nav>
+                    <a href="#" class="nav-item active" data-tab="overview"><i class="fa-solid fa-grid-2"></i>
+                        Overview</a>
+                    <a href="#" class="nav-item" data-tab="transactions"><i class="fa-solid fa-list"></i> History</a>
+                    <a href="#" class="nav-item" data-tab="analysis"><i class="fa-solid fa-chart-pie"></i> Analysis</a>
+                    <a href="#" class="nav-item" data-tab="projects"><i class="fa-solid fa-bars-progress"></i> Projects
+                        (Gantt)</a>
+                </nav>
+                <div class="user-profile">
+                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                    <div class="info">
+                        <span class="name">John Doe</span>
+                        <span class="role">Pro Member</span>
+                    </div>
+                    <button id="logout-btn" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
+                </div>
+            </aside>
+
+            <main class="main-content">
+                <header class="top-bar">
+                    <h1 id="page-title">Dashboard</h1>
+                    <button class="btn-primary" id="add-expense-btn"><i class="fa-solid fa-plus"></i> Add
+                        Expense</button>
+                </header>
+
+                <div id="content-area">
+                    <!-- Dynamic Content -->
+                </div>
+            </main>
+        </div>
+
+        <!-- Add Expense Modal -->
+        <div id="modal-overlay" class="modal-overlay hidden">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3>New Transaction</h3>
+                    <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <form id="transaction-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Title</label>
+                            <input type="text" name="title" required placeholder="e.g., Office Supplies">
+                        </div>
+                        <div class="form-group">
+                            <label>Amount ($)</label>
+                            <input type="number" name="amount" required step="0.01" placeholder="0.00">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select name="category">
+                                <option value="Food">Food & Dining</option>
+                                <option value="Transport">Transportation</option>
+                                <option value="Utilities">Utilities</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Health">Health</option>
+                                <option value="Work">Business/Work</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" name="date" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Project (Optional - for Gantt)</label>
+                        <select name="project">
+                            <option value="">No Project</option>
+                            <option value="Website Redesign">Website Redesign</option>
+                            <option value="Marketing Campaign">Marketing Campaign</option>
+                            <option value="Office Renovation">Office Renovation</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary full-width">Save Transaction</button>
+                </form>
+            </div>
+        </div>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
